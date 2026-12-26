@@ -19,6 +19,9 @@ function updateNav() {
   // The visible list is overflowing the nav
   if($vlinks.width() > availableSpace) {
 
+    // With only the home link left, another recursion cannot free any space.
+    if (!$vlinks.children('*:not(.masthead__menu-item--lg)').length) return;
+
     // Record the width of the list
     breaks.push($vlinks.width());
 

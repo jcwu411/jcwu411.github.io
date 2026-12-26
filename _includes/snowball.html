@@ -1,14 +1,20 @@
-{% assign zh = false %}
-{% if page.lang == 'zh-Hant' %}{% assign zh = true %}{% endif %}
-<section class="snowball" id="snowball" aria-labelledby="sb-title">
+{% assign model_text = site.data.snowball[page.lang] | default: site.data.snowball.en %}
+<section class="snowball" id="snowball" aria-labelledby="sb-title"
+  data-frozen="{{ model_text.frozen | escape }}"
+  data-freeze="{{ model_text.freeze | escape }}"
+  data-melt="{{ model_text.melt | escape }}"
+  data-cool="{{ model_text.cool | escape }}"
+  data-warm="{{ model_text.warm | escape }}"
+  data-start="{{ model_text.start | escape }}"
+  data-free="{{ model_text.free | escape }}">
   <header>
-    <h2 id="sb-title">{% if zh %}雪球地球{% else %}Snowball Earth{% endif %}</h2>
+    <h2 id="sb-title">{{ model_text.title }}</h2>
     <button type="button" id="sb-reset" hidden>
       <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2.5 7a5.6 5.6 0 1 1 1.2 4M2.5 2.5V7H7"/></svg>
-      {% if zh %}重設實驗{% else %}Reset{% endif %}
+      {{ model_text.reset }}
     </button>
   </header>
-  <p class="sb-question">{% if zh %}如果地球完全冰封，把 CO₂ 調回原來的濃度，冰會融化嗎？{% else %}If Earth freezes over, will restoring the original CO₂ level melt the ice?{% endif %}</p>
+  <p class="sb-question">{{ model_text.question }}</p>
 
   <div class="sb-panel" hidden>
     <div class="sb-view">
@@ -63,64 +69,50 @@
         </g>
       </svg>
       <div class="sb-key">
-        <span>{% if zh %}冰雪覆蓋{% else %}Ice cover{% endif %}</span>
-        <span>{% if zh %}冰線{% else %}Ice line{% endif %}</span>
+        <span>{{ model_text.ice }}</span>
+        <span>{{ model_text.line }}</span>
       </div>
     </div>
 
     <div class="sb-controls">
       <div class="sb-co2">
-        <label for="sb-slider">{% if zh %}大氣 CO₂{% else %}Atmospheric CO₂{% endif %}</label>
+        <label for="sb-slider">{{ model_text.co2 }}</label>
         <output for="sb-slider"><strong id="sb-ppm"></strong> ppm</output>
       </div>
       <input type="range" id="sb-slider" min="0" max="1000" step="1" aria-describedby="sb-scale" autocomplete="off">
-      <div id="sb-scale"><span>20</span><span>{% if zh %}對數刻度{% else %}Log scale{% endif %}</span><span>10,000 ppm</span></div>
+      <div id="sb-scale"><span>20</span><span>{{ model_text.log }}</span><span>10,000 ppm</span></div>
       <div class="sb-presets">
         <button type="button" data-ppm="35">35 ppm</button>
         <button type="button" data-ppm="280">280 ppm</button>
         <button type="button" data-ppm="7000">7,000 ppm</button>
       </div>
       <div class="sb-results" role="status" aria-atomic="true">
-        <div><span>{% if zh %}冰線緯度{% else %}Ice latitude{% endif %}</span><strong id="sb-lat"></strong></div>
-        <div><span>{% if zh %}全球冰覆蓋率{% else %}Ice coverage{% endif %}</span><strong id="sb-area"></strong></div>
+        <div><span>{{ model_text.latitude }}</span><strong id="sb-lat"></strong></div>
+        <div><span>{{ model_text.area }}</span><strong id="sb-area"></strong></div>
         <p id="sb-explain"></p>
       </div>
     </div>
   </div>
-  <noscript>{% if zh %}請啟用 JavaScript 操作模型。{% else %}Enable JavaScript to run this experiment.{% endif %}</noscript>
-  <p class="sb-caveat">{% if zh %}教學模型採用固定的太陽輻射。圖中的臨界濃度僅用於示範。{% else %}This teaching model holds solar radiation fixed. Its CO₂ thresholds are illustrative.{% endif %}</p>
+  <noscript>{{ model_text.noscript }}</noscript>
+  <p class="sb-caveat">{{ model_text.note }}</p>
 
   <details>
-    <summary>{% if zh %}冰線為什麼會突然移動？查看平衡曲線與方程{% else %}Why does the ice line jump? Explore the equilibria and equations{% endif %}</summary>
+    <summary>{{ model_text.summary }}</summary>
     <div class="sb-method">
-      {% if zh %}
-        <p>冰雪比海水反射更多陽光。冰線向赤道推進時，地球吸收的能量減少，氣候變冷，冰又繼續擴張。當冰已覆蓋全球，要啟動融冰就需要更強的暖化。這種對過去狀態的依賴稱為<strong>遲滯</strong>。</p>
-      {% else %}
-        <p>Ice reflects more sunlight than open water. As ice advances toward the equator, Earth absorbs less energy, cools and gains more ice. Once ice covers the planet, it takes stronger warming to start a thaw. This dependence on the previous state is called <strong>hysteresis</strong>.</p>
-      {% endif %}
+      {{ model_text.feedback }}
       <div class="sb-chart" hidden>
-        <strong>{% if zh %}平衡冰線緯度（南北對稱）{% else %}Equilibrium ice latitude in both hemispheres{% endif %}</strong>
-        <svg id="sb-plot" viewBox="0 0 480 224" role="img" aria-label="{% if zh %}CO₂ 濃度與冰線的平衡曲線{% else %}Ice line equilibria as a function of CO₂{% endif %}"></svg>
-        <div>{% if zh %}實線為穩定態，虛線為不穩定態，橙點為目前狀態。{% else %}Solid curves are stable, the dashed curve is unstable and the orange dot marks the current state.{% endif %}</div>
+        <strong>{{ model_text.curve }}</strong>
+        <svg id="sb-plot" viewBox="0 0 480 224" role="img" aria-label="{{ model_text.alt }}"></svg>
+        <div>{{ model_text.legend }}</div>
       </div>
-      {% if zh %}
-        <p>這個年平均能量平衡模型假設南北半球對稱。令 η = sin |φ|，φ 是冰線緯度，全球冰覆蓋率為 1 − η。0° 代表全球冰封，90° 代表無冰。滑桿顯示從上一次狀態出發的平衡解，沒有模擬實際所需的時間。</p>
-      {% else %}
-        <p>The annual-mean energy balance model assumes identical hemispheres. For ice latitude φ, let η = sin |φ|. The ice-covered fraction is 1 − η. The endpoints 0° and 90° denote full ice cover and an ice-free planet. Each change follows the previous state to equilibrium without simulating elapsed time.</p>
-      {% endif %}
+      {{ model_text.balance }}
       <div class="sb-math">
         F = 5.35 ln(CO₂ / 280 ppm)<br>
         s(y) = 1 − 0.482 (3y² − 1) / 2<br>
         0 = Q s(y) [1 − α(y)] − A − B T(y) + F + C [T̄ − T(y)]<br>
         dη/dt = ε [T<sub>edge</sub> − T<sub>c</sub>], &nbsp; 0 ≤ η ≤ 1
       </div>
-      {% if zh %}
-        <p>y 是緯度絕對值的正弦，T̄ 是全球平均溫度，冰線溫度取兩側平均，ε 為正。無冰區與冰區反照率分別為 0.32 和 0.62。Q = 343、A = 202（W m⁻²），B = 1.9、C = 3.04（W m⁻² K⁻¹），T<sub>c</sub> = −10 °C。</p>
-        <p>這是教學實驗。太陽輻射固定，陸地輪廓只用來辨識位置。CO₂ 的對數近似在極端濃度下屬於外推，模型中的臨界值不能當作古氣候重建或未來預測。</p>
-      {% else %}
-        <p>Here y is the sine of absolute latitude, T̄ is the global mean temperature, the edge temperature averages both sides of the ice line and ε is positive. Albedos are 0.32 for open areas and 0.62 for ice. Q = 343 and A = 202 W m⁻², B = 1.9 and C = 3.04 W m⁻² K⁻¹, and T<sub>c</sub> = −10 °C.</p>
-        <p>This teaching model fixes solar input and uses continents only for orientation. The logarithmic CO₂ approximation is extrapolated at extreme concentrations. The thresholds are illustrative and cannot reconstruct past climates or predict future ones.</p>
-      {% endif %}
+      {{ model_text.parameters }}
       <p><a href="https://www-users.cse.umn.edu/~mcgehee/publications/McGeheeWidiasih2012/index.html">McGehee &amp; Widiasih (2012)</a> · <a href="https://www.ipcc.ch/site/assets/uploads/2018/07/WGI_AR5.Chap_.8_SM.pdf#page=16">IPCC AR5, 8.SM</a> · <a href="https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/">Natural Earth</a></p>
     </div>
   </details>

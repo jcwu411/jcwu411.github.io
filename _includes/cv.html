@@ -1,0 +1,27 @@
+{% assign cv_text = site.data.languages[page.lang] %}
+{% assign pdf_url = '/files/Jiacheng-Wu-CV-2026-' | append: page.lang | append: '.pdf' %}
+<div class="cv">
+  <div class="cv-download">
+    <a href="{{ pdf_url | relative_url }}" download><i class="fa-solid fa-file-pdf" aria-hidden="true"></i> {{ cv_text.download }}</a>
+    <span>{{ cv_text.version }}</span>
+  </div>
+  <div class="cv-sheet">
+    <header class="cv-print">
+      <div class="cv-running"><span>{{ cv_text.cv_title }}</span><span>{{ cv_text.version }}</span></div>
+      <h1>{{ cv_text.cv_name }}{% if page.lang != 'en' %}<small>Jiacheng Wu</small>{% endif %}</h1>
+      <p>{{ cv_text.position }}</p>
+      <p class="cv-contacts"><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a> · <a href="{{ site.url }}{{ cv_text.prefix }}/">jcwu411.github.io</a> · <a href="{{ site.author.orcid }}">ORCID {{ site.author.orcid | split: '/' | last }}</a></p>
+    </header>
+    {% include cv-section.html group="career" %}
+    {% include cv-section.html group="projects" %}
+    {% include cv-section.html group="honors" %}
+    {% include cv-section.html group="teaching" %}
+  </div>
+  <div class="cv-sheet">
+    <header class="cv-print cv-running"><span>{{ cv_text.cv_name }} · {{ cv_text.cv_title }}</span><span>{{ cv_text.version }}</span></header>
+    {% include cv-section.html group="publications" %}
+    {% include cv-section.html group="manuscripts" %}
+    {% include cv-section.html group="talks" %}
+    {% include cv-section.html group="service" %}
+  </div>
+</div>

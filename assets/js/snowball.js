@@ -4,11 +4,11 @@
   const root = document.getElementById("snowball");
   if (!root) return;
   const find = selector => root.querySelector(selector);
-  const zh = document.documentElement.lang.startsWith("zh");
+  const messages = root.dataset;
   const slider = find("#sb-slider");
   const presets = root.querySelectorAll("[data-ppm]");
-  const language = document.querySelector(".language-switch a");
-  const languageURL = new URL(language.href);
+  const languages = Array.from(document.querySelectorAll(".language-switch a"),
+    link => ({ link, href: link.href }));
   const query = new URLSearchParams(location.search);
   const requested = Number(query.get("co2"));
   const logSpan = Math.log(model.max / model.min);
@@ -65,25 +65,13 @@
 
   function explain(ppm) {
     if (eta === 0) {
-      if (ppm >= model.reference) return zh
-        ? "仍然冰封。冰雪反射了大量陽光。試著升至 7,000 ppm，看看何時開始融冰。"
-        : "Still frozen. Ice reflects much of the sunlight. Raise CO₂ toward 7,000 ppm to find the thaw.";
-      return zh
-        ? "冰線已到赤道，全球冰封。現在把 CO₂ 調回 280 ppm，看看冰會不會融化。"
-        : "Ice has reached the equator. Return to 280 ppm and see whether the planet thaws.";
+      if (ppm >= model.reference) return messages.frozen;
+      return messages.freeze;
     }
-    if (eta === 1) return zh
-      ? "兩極的冰已全部融化。把 CO₂ 降至 280 ppm，看看冰線回到哪裡。"
-      : "Both poles are ice-free. Lower CO₂ to 280 ppm and see where the ice line returns.";
-    if (ppm < model.reference) return zh
-      ? "冰線向赤道移動，冰雪反射更多陽光。再降低 CO₂，冰層會持續擴張。"
-      : "Ice extends toward the equator and reflects more sunlight. Lower CO₂ further to expand the ice.";
-    if (ppm > model.reference) return zh
-      ? "冰線比初始位置更靠近兩極。冰雪減少，地表吸收更多陽光，進一步促進融冰。"
-      : "Ice lies closer to the poles than at the start. Less ice means more sunlight is absorbed, reinforcing the warming.";
-    return zh
-      ? "拖動滑桿，或依序點選 35、280 和 7,000 ppm，比較結冰與融冰的路徑。"
-      : "Drag the slider or try 35, 280 and 7,000 ppm in order. Compare the paths to freezing and thawing.";
+    if (eta === 1) return messages.melt;
+    if (ppm < model.reference) return messages.cool;
+    if (ppm > model.reference) return messages.warm;
+    return messages.start;
   }
 
   function update(ppm, { reset = false, dragging = false } = {}) {
@@ -99,7 +87,7 @@
     for (const button of presets) {
       button.setAttribute("aria-pressed", String(Number(button.dataset.ppm) === ppm));
     }
-    find("#sb-lat").textContent = eta === 1 ? (zh ? "無冰" : "Ice-free") :
+    find("#sb-lat").textContent = eta === 1 ? messages.free :
       eta === 0 ? "0°" : "±" + model.latitude(eta).toFixed(1) + "°";
     const percent = (1 - eta) * 100;
     find("#sb-area").textContent = percent > 0 && percent < 0.1 ? "<0.1%" : Number(percent.toFixed(1)) + "%";
@@ -109,13 +97,15 @@
     find("#sb-current").setAttribute("cy", y(eta));
 
     // Carry the current branch across languages, including at the same CO2.
-    const target = new URL(languageURL);
-    if (ppm !== model.reference || eta === 0) {
-      target.searchParams.set("co2", ppm);
-      if (eta === 0) target.searchParams.set("start", "ice");
-      target.hash = "snowball";
-    } else if (location.hash === "#snowball") target.hash = "snowball";
-    language.href = target.href;
+    for (const { link, href } of languages) {
+      const target = new URL(href);
+      if (ppm !== model.reference || eta === 0) {
+        target.searchParams.set("co2", ppm);
+        if (eta === 0) target.searchParams.set("start", "ice");
+        target.hash = "snowball";
+      } else if (location.hash === "#snowball") target.hash = "snowball";
+      link.href = target.href;
+    }
   }
 
   plot();

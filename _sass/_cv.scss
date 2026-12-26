@@ -1,0 +1,122 @@
+// The same records are shown in the CV, research, talks and teaching pages.
+.research-model {
+  border-left: 3px solid #14746e;
+  background: #f2f8f8;
+  padding: 1em 1.2em;
+  margin-top: 1.5em;
+  a { font-size: 1.12em; font-weight: 600; }
+  p { margin: .35em 0 0; font-size: .96em; }
+}
+.scholar-link { margin: 1em 0; }
+.cv-download {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .45em 1em;
+  color: #55707b;
+  font-size: .9em;
+  a { font-weight: 600; font-size: 1.08em; }
+  i { margin-right: .22em; }
+}
+.cv-print { display: none; }
+.cv-group {
+  margin-top: 2rem;
+  h2 {
+    margin: 0;
+    padding-bottom: .45em;
+    border-bottom: 1px solid #aac7c8;
+  }
+}
+.cv-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  line-height: 1.55;
+  li {
+    display: grid;
+    grid-template-columns: 7.6em minmax(0, 1fr);
+    margin: 0;
+    padding: .9em 0;
+    align-items: baseline;
+    &:not(:last-child) { border-bottom: 1px solid #e3ebed; }
+  }
+  strong { color: #16394e; font-weight: 600; }
+}
+.cv-date { font-size: .88em; font-weight: 600; color: #096864; font-variant-numeric: tabular-nums; }
+.cv-role, .cv-detail, .cv-source, .cv-authors { color: #435f71; font-size: .92em; }
+.cv-role { margin-left: .7em; }
+.cv-detail, .cv-source, .cv-authors { display: block; margin-top: .12em; }
+.cv-source { color: #08635e; }
+@media screen and (max-width: 580px) {
+  .cv-list li { grid-template-columns: 1fr; row-gap: .22em; }
+  .cv-group { margin-top: 1.5rem; }
+  .paired-page .cv-group h2 { font-size: 1.28rem; }
+}
+
+// A4 page breaks for the downloadable files and the browser's print command.
+@media print {
+  .cv-page {
+    margin: 0 !important;
+    padding: 0;
+    font: 11pt/1.38 "Segoe UI", Arial, "Microsoft YaHei", sans-serif;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    .masthead, .sidebar, .page__footer, .archive > .page__title, .cv-download { display: none; }
+    #main, #main .archive {
+      display: block;
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: none;
+      animation: none;
+      font: inherit;
+    }
+    .cv-sheet + .cv-sheet { break-before: page; }
+    .cv-print { display: block; }
+    .cv-running {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 0 0 6pt;
+      border-bottom: 1.6pt solid #146c66;
+      font-size: 10pt;
+      font-weight: 600;
+      color: #096864;
+      letter-spacing: .035em;
+    }
+    .cv-print h1 {
+      font: bold 24pt/1.3 Georgia, "Microsoft YaHei", serif;
+      margin: 9pt 0 2pt;
+      color: #123449;
+      small { margin-left: 10pt; font: normal 16pt Georgia, serif; }
+    }
+    .cv-print p { margin: 3pt 0; }
+    .cv-contacts, .cv-contacts a { color: #146660; text-decoration: none; font-size: 10pt; }
+    .cv-group {
+      margin-top: 15pt;
+      h2 {
+        font: bold 14pt/1.3 Georgia, "Microsoft YaHei", serif;
+        margin: 0 0 3pt;
+        padding-bottom: 4pt;
+        color: #123449;
+        break-after: avoid;
+      }
+    }
+    .cv-list {
+      font-size: 10.7pt;
+      line-height: 1.35;
+      li {
+        break-inside: avoid;
+        padding: 6pt 0;
+        grid-template-columns: 78pt minmax(0, 1fr);
+        border: 0;
+      }
+    }
+    .cv-date { font-size: 9.4pt; }
+    .cv-projects .cv-detail, .cv-service strong { text-wrap: pretty; }
+    .cv-entry strong { font-weight: 600; }
+    .cv-detail, .cv-source, .cv-authors, .cv-role { font-size: 10pt; }
+    .cv-talks .cv-detail { display: block; margin-top: 1pt; }
+    .cv-source, .cv-authors { margin-top: 1pt; }
+  }
+}

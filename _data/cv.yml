@@ -1,0 +1,103 @@
+# Each date/title can be shared text or a mapping by language. Keep original publication titles.
+career:
+  heading: {en: "Appointments and education", zh-Hans: "工作与教育经历", zh-Hant: "工作與教育經歷"}
+  items:
+    - date: {en: "2025–present", zh-Hans: "2025 至今", zh-Hant: "2025 至今"}
+      title: {en: "Boya Postdoctoral Fellow", zh-Hans: "博雅博士后", zh-Hant: "博雅博士後"}
+      detail: {en: "School of Physics, Peking University", zh-Hans: "北京大学物理学院", zh-Hant: "北京大學物理學院"}
+    - date: {en: "July 2025", zh-Hans: "2025 年 7 月", zh-Hant: "2025 年 7 月"}
+      title: {en: "Ph.D. in Atmospheric Sciences (Physical Oceanography)", zh-Hans: "大气科学（物理海洋学）博士", zh-Hant: "大氣科學（物理海洋學）博士"}
+      detail: {en: "Peking University · Supervised by Prof. Yonggang Liu", zh-Hans: "北京大学 · 导师 Yonggang Liu 教授", zh-Hant: "北京大學 · 導師 Yonggang Liu 教授"}
+    - date: {en: "July 2020", zh-Hans: "2020 年 7 月", zh-Hant: "2020 年 7 月"}
+      title: {en: "B.Sc. in Atmospheric Sciences", zh-Hans: "大气科学学士", zh-Hant: "大氣科學學士"}
+      detail: {en: "Peking University", zh-Hans: "北京大学", zh-Hant: "北京大學"}
+
+projects:
+  heading: {en: "Research grants", zh-Hans: "科研项目", zh-Hant: "科研項目"}
+  items:
+    - date: "2026"
+      title: {en: "Coupled simulations of sea glaciers and the atmosphere and their implications for biological recovery during the late stages of Snowball Earth", zh-Hans: "海洋冰川与大气的耦合模拟及其对雪球地球晚期生物复苏的影响", zh-Hant: "海洋冰川與大氣的耦合模擬及其對雪球地球晚期生物復甦的影響"}
+      detail: {en: "National Natural Science Foundation of China (NSFC) · Young Scientists Fund, Category C · CNY 300,000 over 3 years", zh-Hans: "国家自然科学基金青年科学基金项目（C 类）· 3 年，30 万元", zh-Hant: "國家自然科學基金青年科學基金項目（C 類）· 3 年，30 萬元"}
+    - date: "2024"
+      title: {en: "Ekman theory with horizontal turbulent effects", zh-Hans: "考虑湍流水平作用的埃克曼理论", zh-Hant: "考慮湍流水平作用的埃克曼理論"}
+      detail: {en: "NSFC · Basic Research Program for Young Students (doctoral students) · CNY 300,000 over 2 years", zh-Hans: "国家自然科学基金青年学生基础研究项目（博士研究生）· 2 年，30 万元", zh-Hant: "國家自然科學基金青年學生基礎研究項目（博士研究生）· 2 年，30 萬元"}
+
+honors:
+  heading: {en: "Selected honors and awards", zh-Hans: "代表性奖项与荣誉", zh-Hant: "代表性獎項與榮譽"}
+  items:
+    - date: "2025"
+      title: {en: "Outstanding Graduate, Peking University", zh-Hans: "北京大学优秀毕业生", zh-Hant: "北京大學優秀畢業生"}
+    - date: "2021"
+      title: {en: "National Scholarship for Graduate Students (top 1%)", zh-Hans: "国家奖学金（研究生，前 1%）", zh-Hant: "國家獎學金（研究生，前 1%）"}
+    - date: "2019"
+      title: {en: "May Fourth Scholarship (undergraduate, top 1%)", zh-Hans: "五四奖学金（本科，前 1%）", zh-Hant: "五四獎學金（本科，前 1%）"}
+    - date: "2016"
+      title: {en: "Silver medal, International Physics Olympiad", zh-Hans: "国际物理奥林匹克竞赛银牌", zh-Hant: "國際物理奧林匹克競賽銀牌"}
+
+teaching:
+  heading: {en: "Teaching", zh-Hans: "教学经历", zh-Hant: "教學經歷"}
+  items:
+    - date: {en: "Spring 2024", zh-Hans: "2024 年春季", zh-Hant: "2024 年春季"}
+      title: {en: "Lenghu Field Course", zh-Hans: "冷湖野外实习", zh-Hant: "冷湖野外實習"}
+      role: {en: "Teaching assistant", zh-Hans: "助教", zh-Hant: "助教"}
+    - date: {en: "Fall 2022", zh-Hans: "2022 年秋季", zh-Hant: "2022 年秋季"}
+      title: {en: "Geophysical Fluid Dynamics", zh-Hans: "地球流体力学", zh-Hant: "地球流體力學"}
+      role: {en: "Teaching assistant", zh-Hans: "助教", zh-Hant: "助教"}
+    - date: {en: "Fall 2021", zh-Hans: "2021 年秋季", zh-Hant: "2021 年秋季"}
+      title: {en: "Fluid Mechanics", zh-Hans: "流体力学", zh-Hant: "流體力學"}
+      role: {en: "Teaching assistant", zh-Hans: "助教", zh-Hant: "助教"}
+
+service:
+  heading: {en: "Academic service", zh-Hans: "学术服务", zh-Hant: "學術服務"}
+  items:
+    - date: "2023"
+      title: {en: "Chair, Weilan Kongjian, an academic organization at Peking University", zh-Hans: "蔚蓝空间主席（北京大学学术组织）", zh-Hant: "蔚藍空間主席（北京大學學術組織）"}
+    - date: {en: "Peer review", zh-Hans: "期刊审稿", zh-Hant: "期刊審稿"}
+      title: "Journal of Climate · Journal of Geophysical Research: Atmospheres · Earth System Dynamics"
+
+publications:
+  heading: {en: "Journal articles", zh-Hans: "已发表论文", zh-Hant: "已發表論文"}
+  items:
+    - date: "2024"
+      title: "Influence of Orbital Forcing on the Snowball Earth Deglaciation"
+      authors: "Jiacheng Wu and Yonggang Liu"
+      venue: "Geophysical Research Letters"
+    - date: "2023"
+      title: "Response of the Snowball Earth Climate to Orbital Forcing at a High CO₂ Level"
+      authors: "Jiacheng Wu and Yonggang Liu"
+      venue: "Journal of Climate"
+    - date: "2021"
+      title: "How Should Snowball Earth Deglaciation Start?"
+      authors: "Jiacheng Wu, Yonggang Liu and Zhouqiao Zhao"
+      venue: "Journal of Geophysical Research: Atmospheres"
+
+manuscripts:
+  heading: {en: "Manuscripts and preprints", zh-Hans: "在研论文与预印本", zh-Hant: "研究手稿與預印本"}
+  items:
+    - date: "2026"
+      title: "Snowball Earth precludes a thickly ice-covered land"
+      authors: "Jiacheng Wu, Qiang Wei, Yonggang Liu and Peng Liu"
+      status: {en: "In preparation", zh-Hans: "撰写中", zh-Hant: "撰寫中"}
+    - date: "2026"
+      title: "Influence of Orbital Forcing on the Surface Temperature of the Pre-Snowball Earth"
+      authors: "Jiacheng Wu and Yonggang Liu"
+      venue: "American Journal of Science"
+      status: {en: "Under review", zh-Hans: "审稿中", zh-Hant: "審稿中"}
+    - date: "2024"
+      title: "Ekman Theory with Damping"
+      authors: "Jiacheng Wu, Yonggang Liu, Rui Xin Huang, Jinhan Xie, Zhaoying Wang and Shaoqing Zhang"
+      venue: "arXiv"
+      status: {en: "Preprint", zh-Hans: "预印本", zh-Hant: "預印本"}
+
+talks:
+  heading: {en: "Conference presentations", zh-Hans: "学术会议报告", zh-Hant: "學術會議報告"}
+  items:
+    - date: "AGU 2026"
+      title: "Snowball Earth precludes a thickly ice-covered land"
+      detail: {en: "Oral presentation", zh-Hans: "口头报告", zh-Hant: "口頭報告"}
+    - date: "AGU 2024"
+      title: "Influence of Orbital Forcing on the Termination of Snowball Earth"
+      detail: {en: "Poster", zh-Hans: "海报展示", zh-Hant: "海報展示"}
+    - date: "EGU 2023"
+      title: "Response of the Snowball Earth Climate to Orbital Forcing at a High CO₂ Level"
+      detail: {en: "Oral presentation · Highlight", zh-Hans: "口头报告 · 亮点报告", zh-Hant: "口頭報告 · 亮點報告"}

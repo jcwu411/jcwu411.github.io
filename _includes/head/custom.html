@@ -11,8 +11,8 @@
 <link rel="stylesheet" href="{{ base_path }}/assets/css/academicons.css"/>
 
 
-<!-- The bilingual pages use plain HTML equations. Enable MathJax with math: true. -->
-{% if page.math or translation == nil %}
+<!-- The translated pages use plain HTML equations. Enable MathJax with math: true. -->
+{% if page.math or translated == false %}
 <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 {% endif %}
 

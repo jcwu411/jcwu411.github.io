@@ -1,15 +1,12 @@
 ---
 layout: archive
-title: "CV"
+lang: en
+title: "Curriculum vitae"
 permalink: /cv/
 author_profile: true
+cv: true
 redirect_from:
   - /resume
 ---
 
-[Download my biosketch (PDF)]({{ '/files/JiachengWu_BioSketch.pdf' | relative_url }}) · Updated October 1, 2024
-
-## Education
-
-* Ph.D. in Physical Oceanography, Peking University, May 2025 (expected as of October 2024)
-* B.S. in Atmospheric Sciences, Peking University, 2020
+{% include cv.html %}

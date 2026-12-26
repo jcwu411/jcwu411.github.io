@@ -1,35 +1,21 @@
-# The following is the order of the links in the header of the website.
-#
-# Changing the order here will adjust the order and you can also add additional
-# links. Removing a link prevents it from showing in the header, but does not
-# prevent it from being included in the site.
-
+# Paths start at the English root. The masthead adds the language prefix.
 main:
   - title: "Research"
+    title_cn: "研究"
     title_zh: "研究"
     url: /publications/
 
-  - title: "Snowball Earth"
-    title_zh: "雪球地球"
-    url: /#snowball
-
   - title: "Talks"
+    title_cn: "学术演讲"
     title_zh: "學術演講"
-    url: /talks/    
+    url: /talks/
 
   - title: "Teaching"
+    title_cn: "教学"
     title_zh: "教學"
-    url: /teaching/    
-    
-#  - title: "Portfolio"
-#    url: /portfolio/
-        
-#  - title: "Blog Posts"
-#    url: /year-archive/
-    
+    url: /teaching/
+
   - title: "CV"
+    title_cn: "简历"
     title_zh: "履歷"
     url: /cv/
-    
-#  - title: "Guide"
-#    url: /markdown/

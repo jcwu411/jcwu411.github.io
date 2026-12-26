@@ -20,7 +20,7 @@
       font: bold 22px Georgia, serif;
       color: #11334b;
       white-space: nowrap;
-      // Reserve space for the menu and the wider "中文首頁" fallback.
+      // Leave room for all three language choices.
       max-width: 220px;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -107,15 +107,13 @@
     gap: 9px;
     .greedy-nav .masthead__menu-item--lg { padding-right: 0; }
     .greedy-nav .masthead__menu-item--lg a {
-      font-size: 18px;
       max-width: calc(92vw - 186px);
+      font-size: 16px;
       min-width: 40px;
     }
   }
-  .paired-page .masthead__menu .greedy-nav .masthead__menu-item--lg a {
-    max-width: calc(92vw - 155px);
-  }
-  .language-switch a, .language-switch span { padding: 0 8px; }
+  .language-switch { font-size: 13px; }
+  .language-switch a, .language-switch span { padding: 0 6px; }
   .paired-page .sidebar {
     .author__avatar { width: 57px; }
     .author__content { padding: 0 10px; }

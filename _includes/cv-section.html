@@ -1,0 +1,21 @@
+{% assign section_lang = page.lang | default: 'en' %}
+{% assign group = site.data.cv[include.group] %}
+<section class="cv-group cv-{{ include.group }}">
+  {% unless include.no_heading %}<h2>{{ group.heading[section_lang] }}</h2>{% endunless %}
+  <ul class="cv-list">
+  {% for row in group.items %}
+    <li>
+      <span class="cv-date">{{ row.date[section_lang] | default: row.date }}</span>
+      <div class="cv-entry">
+        <strong{% if row.authors or include.group == 'talks' %} lang="en"{% endif %}>{{ row.title[section_lang] | default: row.title }}</strong>
+        {% if row.role %}<span class="cv-role">{{ row.role[section_lang] }}</span>{% endif %}
+        {% if row.authors %}<span class="cv-authors" lang="en">{{ row.authors }}</span>{% endif %}
+        {% if row.venue or row.status %}
+          <span class="cv-source">{% if row.venue %}<i lang="en">{{ row.venue }}</i>{% endif %}{% if row.venue and row.status %} · {% endif %}{% if row.status %}{{ row.status[section_lang] }}{% endif %}</span>
+        {% endif %}
+        {% if row.detail %}<span class="cv-detail">{{ row.detail[section_lang] | default: row.detail }}</span>{% endif %}
+      </div>
+    </li>
+  {% endfor %}
+  </ul>
+</section>

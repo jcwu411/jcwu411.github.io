@@ -23,14 +23,18 @@ author:
   # Biographic information
   avatar           : "profile.jpg"
   name             : "Jiacheng Wu"
-  name_zh          : # Optional Chinese name, defaults to name
+  name_zh          : "伍家成"
+  name_cn          : "伍家成"
   pronouns         : # example: "she/her"  
-  bio              : "PhD Candidate in Department of Atmospheric and Oceanic Sciences, Peking University"
-  bio_zh           : "北京大學大氣與海洋科學系博士候選人"
+  bio              : "Postdoctoral Researcher, School of Physics, Peking University"
+  bio_zh           : "北京大學物理學院博士後"
+  bio_cn           : "北京大学物理学院博士后"
   location         : "Beijing"
   location_zh      : "北京"
+  location_cn      : "北京"
   employer         : "Peking University"
   employer_zh      : "北京大學"
+  employer_cn      : "北京大学"
   uri              : # URL
   email            : "jcwu@pku.edu.cn" 
 
@@ -82,12 +86,15 @@ publication_category:
   books:
     title: 'Books'
     title_zh: '專書'
+    title_cn: '专著'
   manuscripts:
     title: 'Journal Articles'
     title_zh: '期刊論文'
+    title_cn: '期刊论文'
   conferences:
     title: 'Conference Papers'
     title_zh: '會議論文'
+    title_cn: '会议论文'
 
 # Site Settings
 teaser                   :  # filename of teaser fallback teaser image placed in /images/, .e.g. "500x300.png"

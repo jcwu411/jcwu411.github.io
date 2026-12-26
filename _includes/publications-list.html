@@ -1,7 +1,14 @@
+{% assign research = site.data.languages[page.lang] %}
+{% assign category_title = 'title' | append: research.suffix %}
+<div class="research-model">
+  <a href="{{ research.prefix | append: '/#snowball' | relative_url }}">{{ research.snowball }} · {{ research.experiment }} <span aria-hidden="true">→</span></a>
+  <p>{{ research.intro }}</p>
+</div>
+{% include cv-section.html group="projects" %}
+{% include cv-section.html group="publications" %}
 {% if site.author.googlescholar %}
-  <div class="wordwrap">{% if page.lang == 'zh-Hant' %}我的論文收錄於 <a href="{{ site.author.googlescholar }}">Google Scholar</a>。{% else %}See my publications on <a href="{{ site.author.googlescholar }}">Google Scholar</a>.{% endif %}</div>
+  <p class="scholar-link">{{ research.scholar }} <a href="{{ site.author.googlescholar }}">Google Scholar</a>{% if page.lang == 'en' %}.{% else %}。{% endif %}</p>
 {% endif %}
-
 {% include base_path %}
 
 <!-- New style rendering if publication categories are defined -->
@@ -13,7 +20,7 @@
         {% continue %}
       {% endif %}
       {% unless title_shown %}
-        <h2>{% if page.lang == 'zh-Hant' %}{{ category[1].title_zh | default: category[1].title }}{% else %}{{ category[1].title }}{% endif %}</h2><hr />
+        <h2>{{ category[1][category_title] | default: category[1].title }}</h2><hr />
         {% assign title_shown = true %}
       {% endunless %}
       {% include archive-single.html %}

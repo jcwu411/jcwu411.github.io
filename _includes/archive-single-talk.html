@@ -12,7 +12,11 @@
   {% assign title = post.title %}
 {% endif %}
 
-{% if page.lang == 'zh-Hant' and post.title_zh %}{% assign title = post.title_zh %}{% endif %}
+{% assign entry_lang = page.lang | default: 'en' %}
+{% assign labels = site.data.languages[entry_lang] | default: site.data.languages.en %}
+{% assign entry_title = 'title' | append: labels.suffix %}
+{% assign entry_summary = 'excerpt' | append: labels.suffix %}
+{% if labels.suffix != '' and post[entry_title] %}{% assign title = post[entry_title] %}{% endif %}
 
 <div class="{{ include.type | default: "list" }}__item">
   <article class="archive__item" itemscope itemtype="http://schema.org/CreativeWork">
@@ -37,8 +41,8 @@
     {% if post.read_time %}
       <p class="page__meta"><i class="fa fa-clock-o" aria-hidden="true"></i> {% include read-time.html %}</p>
     {% endif %}
-    {% if post.date %}<p class="page__meta"><i class="fa fa-clock-o" aria-hidden="true"></i> {% if page.lang == 'zh-Hant' %}{{ post.date | date: '%Y 年 %-m 月 %-d 日' }}{% else %}{{ post.date | date: '%B %d, %Y' }}{% endif %}</p>{% endif %}
+    {% if post.date %}<p class="page__meta"><i class="fa fa-clock-o" aria-hidden="true"></i> {% if page.lang contains 'zh-' %}{{ post.date | date: '%Y 年 %-m 月 %-d 日' }}{% else %}{{ post.date | date: '%B %d, %Y' }}{% endif %}</p>{% endif %}
     {% if post.venue %}<p class="archive__item-excerpt" itemprop="description">{{post.type}}, {{ post.venue }},  {{post.location}}</p>{% endif %}
-    {% if post.excerpt %}<div class="archive__item-excerpt" itemprop="description">{% if page.lang == 'zh-Hant' %}{{ post.excerpt_zh | default: post.excerpt | markdownify }}{% else %}{{ post.excerpt | markdownify }}{% endif %}</div>{% endif %}
+    {% if post.excerpt %}<div class="archive__item-excerpt" itemprop="description">{{ post[entry_summary] | default: post.excerpt | markdownify }}</div>{% endif %}
   </article>
 </div>
