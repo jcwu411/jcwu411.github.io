@@ -96,18 +96,88 @@
   <noscript>{{ model_text.noscript }}</noscript>
   <p class="sb-caveat">{{ model_text.note }}</p>
 
-  <details>
-    <summary>{{ model_text.summary }}</summary>
+  <details id="sb-lesson">
+    <summary>{{ model_text.lesson }}</summary>
     <div class="sb-method">
-      {{ model_text.feedback }}
-      <div class="sb-chart" hidden>
-        <strong>{{ model_text.curve }}</strong>
-        <svg id="sb-plot" viewBox="0 0 480 224" role="img" aria-label="{{ model_text.alt }}"></svg>
-        <div>{{ model_text.legend }}</div>
+      <p>{{ model_text.shirt }}</p>
+      <div class="sb-sunlight">
+        <strong>{{ model_text.sunlight }}</strong>
+        <div class="sb-bars">
+          <span>{{ model_text.openSurface }}</span>
+          <div style="--absorbed: 68%">
+            <span>{{ model_text.absorbed }} 68</span><span>{{ model_text.reflected }} 32</span>
+          </div>
+          <span>{{ model_text.iceSurface }}</span>
+          <div style="--absorbed: 38%">
+            <span>{{ model_text.absorbed }} 38</span><span>{{ model_text.reflected }} 62</span>
+          </div>
+        </div>
       </div>
-      {{ model_text.balance }}
+      <p>{{ model_text.feedback }}</p>
+      <p>{{ model_text.blanket }}</p>
+
+      <h3>{{ model_text.memory }}</h3>
+      <p>{{ model_text.experiment }}</p>
+      <div class="sb-chart" hidden>
+        <div class="sb-steps">
+          <button type="button" data-step="280" data-restart>1. {{ model_text.begin }} <span>280 ppm</span></button>
+          <button type="button" data-step="35">2. {{ model_text.chill }} <span>35 ppm</span></button>
+          <button type="button" data-step="280">3. {{ model_text.restore }} <span>280 ppm</span></button>
+          <button type="button" data-step="7000">4. {{ model_text.thaw }} <span>7,000 ppm</span></button>
+        </div>
+        <strong>{{ model_text.curve }}</strong>
+        <div class="sb-readout" role="status" aria-atomic="true">
+          <span id="sb-plot-ppm"></span>
+          <span>{{ model_text.latitude }} <b id="sb-plot-lat"></b></span>
+          <span>{{ model_text.area }} <b id="sb-plot-area"></b></span>
+        </div>
+        <svg id="sb-plot" viewBox="0 0 480 226" role="img" aria-label="{{ model_text.alt }}"
+          data-warm="{{ model_text.warmLabel }}" data-cold="{{ model_text.coldLabel }}"
+          data-unstable="{{ model_text.unstable }}" data-freeze="{{ model_text.freezeLabel }}"
+          data-thaw="{{ model_text.thawLabel }}"></svg>
+      </div>
+      <p>{{ model_text.result }}</p>
+      <h3>{{ model_text.reading }}</h3>
+      <p>{{ model_text.axes }}</p>
+      <p>{{ model_text.legend }}</p>
+    </div>
+  </details>
+
+  <details id="sb-math">
+    <summary>{{ model_text.mathTitle }}</summary>
+    <div class="sb-method">
+      <p>{{ model_text.account }}</p>
       {% include snowball-equations.html %}
-      {{ model_text.parameters }}
+    </div>
+  </details>
+
+  <details id="sb-parameters">
+    <summary>{{ model_text.paramsTitle }}</summary>
+    <div class="sb-method">
+      <h3>{{ model_text.solarTitle }}</h3>
+      <p>{{ model_text.distribution }}</p>
+      <div class="sb-eq">
+        <math display="block">
+          <mrow><mi>s</mi><mo>(</mo><mi>y</mi><mo>)</mo></mrow><mo>=</mo>
+          <mn>1</mn><mo>−</mo><mn>0.482</mn><mspace width="0.17em"></mspace>
+          <mfrac>
+            <mrow><mn>3</mn><msup><mi>y</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn></mrow>
+            <mn>2</mn>
+          </mfrac>
+        </math>
+        <span>(3)</span>
+      </div>
+      <p>{{ model_text.symbols }}</p>
+      <p>{{ model_text.temperatures }}</p>
+      <p>{{ model_text.edge }}</p>
+      <div class="sb-constants">
+        <span><math><mi>Q</mi><mo>=</mo><mn>343</mn></math> W m⁻²</span>
+        <span><math><mi>A</mi><mo>=</mo><mn>202</mn></math> W m⁻²</span>
+        <span><math><mi>B</mi><mo>=</mo><mn>1.9</mn></math> W m⁻² K⁻¹</span>
+        <span><math><mi>C</mi><mo>=</mo><mn>3.04</mn></math> W m⁻² K⁻¹</span>
+        <span><math><msub><mi>T</mi><mi>c</mi></msub><mo>=</mo><mo>−</mo><mn>10</mn></math> °C</span>
+      </div>
+      <p>{{ model_text.limits }}</p>
       <div class="sb-sources">
         <p>{{ model_text.source }}</p>
         <p lang="en">Budyko, M. I. (1969). <a href="https://doi.org/10.1111/j.2153-3490.1969.tb00466.x">The effect of solar radiation variations on the climate of the Earth</a>. <i>Tellus</i>, 21(5), 611–619.</p>

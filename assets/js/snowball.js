@@ -7,6 +7,7 @@
   const messages = root.dataset;
   const slider = find("#sb-slider");
   const presets = root.querySelectorAll("[data-ppm]");
+  const steps = root.querySelectorAll("[data-step]");
   const languages = Array.from(document.querySelectorAll(".language-switch a"),
     link => ({ link, href: link.href }));
   const query = new URLSearchParams(location.search);
@@ -60,6 +61,22 @@
     add("polyline", {...stable, points: [...curve(model.peak, 1), point(1, model.max)].join(" ")});
     add("polyline", {fill: "none", stroke: "#687a8a", "stroke-width": 2,
       "stroke-dasharray": "5 4", points: curve(0, model.peak).join(" ")});
+    // The vertical jumps occur where each stable branch ends.
+    const labels = svg.dataset;
+    function jump(ppm, from, to, color, label, labelY) {
+      const col = x(ppm);
+      const dir = Math.sign(to - from);
+      const tip = to - dir * 5;
+      add("line", {x1: col, x2: col, y1: from + dir * 5, y2: tip - dir * 7,
+        stroke: color, "stroke-width": 2});
+      add("path", {d: `M${col},${tip}l-5,${-dir * 9}h10Z`, fill: color});
+      add("text", {x: col - 8, y: labelY, "text-anchor": "end", fill: color, class: "sb-label"}, label);
+    }
+    jump(model.equilibriumCO2(model.peak), y(model.peak), y(0), "#2857a0", labels.freeze, 148);
+    jump(model.equilibriumCO2(0), y(0), y(1), "#a34519", labels.thaw, 94);
+    add("text", {x: 118, y: 48, class: "sb-label", fill: stable.stroke}, labels.warm);
+    add("text", {x: 163, y: 163, class: "sb-label", fill: stable.stroke}, labels.cold);
+    add("text", {x: 268, y: 140, class: "sb-label"}, labels.unstable);
     add("circle", {id: "sb-current", r: 6, fill: "#df651c", stroke: "#fff", "stroke-width": 2});
   }
 
@@ -74,7 +91,7 @@
     return messages.start;
   }
 
-  function update(ppm, { reset = false, dragging = false } = {}) {
+  function update(ppm, { reset = false, dragging = false, step = null } = {}) {
     eta = model.equilibrium(ppm, reset ? 1 : eta);
     const position = fraction(ppm) * slider.max;
     // Leave keyboard focus and individual steps intact during a drag.
@@ -92,23 +109,35 @@
     const percent = (1 - eta) * 100;
     find("#sb-area").textContent = percent > 0 && percent < 0.1 ? "<0.1%" : Number(percent.toFixed(1)) + "%";
     find("#sb-explain").textContent = explain(ppm);
+    for (const button of steps) {
+      button.setAttribute("aria-pressed", String(button === step));
+    }
+    find("#sb-plot-ppm").textContent = number(ppm) + " ppm";
+    find("#sb-plot-lat").textContent = find("#sb-lat").textContent;
+    find("#sb-plot-area").textContent = find("#sb-area").textContent;
     globe();
     find("#sb-current").setAttribute("cx", x(ppm));
     find("#sb-current").setAttribute("cy", y(eta));
 
     // Carry the current branch across languages, including at the same CO2.
+    const anchor = document.getElementById(location.hash.slice(1));
     for (const { link, href } of languages) {
       const target = new URL(href);
       if (ppm !== model.reference || eta === 0) {
         target.searchParams.set("co2", ppm);
         if (eta === 0) target.searchParams.set("start", "ice");
         target.hash = "snowball";
-      } else if (location.hash === "#snowball") target.hash = "snowball";
+      }
+      if (anchor === root || anchor?.matches("#snowball > details[open]")) {
+        target.hash = location.hash;
+      }
       link.href = target.href;
     }
   }
 
   plot();
+  for (const el of root.querySelectorAll("[hidden]")) el.hidden = false;
+  openSection();
   update(requested >= model.min && requested <= model.max ? Math.round(requested) : model.reference);
   slider.addEventListener("input", () => {
     update(Math.round(model.min * Math.exp(logSpan * slider.value / slider.max)), { dragging: true });
@@ -117,5 +146,54 @@
     button.addEventListener("click", () => update(Number(button.dataset.ppm)));
   }
   find("#sb-reset").addEventListener("click", () => update(model.reference, { reset: true }));
-  for (const el of root.querySelectorAll("[hidden]")) el.hidden = false;
+  for (const step of steps) {
+    step.addEventListener("click", () => update(Number(step.dataset.step), {
+      reset: step.hasAttribute("data-restart"), step
+    }));
+  }
+
+  // Both halves of a pair share the same key. A transient preview returns
+  // to the pinned term when the pointer or keyboard focus moves away.
+  const balance = find(".sb-balance");
+  const pairs = balance.querySelectorAll("[data-term]");
+  let pinned = null;
+  function highlight(key) {
+    for (const part of pairs) {
+      part.classList.toggle("is-active", part.dataset.term === key);
+      if (part.matches("button")) part.setAttribute("aria-pressed", String(part.dataset.term === pinned));
+      else part.classList.toggle("is-pinned", part.dataset.term === pinned);
+    }
+  }
+  for (const part of pairs) {
+    const key = part.dataset.term;
+    part.addEventListener("pointerenter", event => {
+      if (event.pointerType !== "touch") highlight(key);
+    });
+    part.addEventListener("pointerleave", event => {
+      if (event.pointerType !== "touch") highlight(pinned);
+    });
+    if (!part.matches("button")) continue;
+    part.addEventListener("focus", () => highlight(key));
+    part.addEventListener("blur", () => highlight(pinned));
+    part.addEventListener("click", () => {
+      pinned = pinned === key ? null : key;
+      highlight(pinned);
+      if (pinned) find("#sb-" + key).parentElement.scrollIntoView({block: "nearest"});
+    });
+  }
+  balance.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      pinned = null;
+      highlight(null);
+    }
+  });
+
+  function openSection() {
+    const section = document.getElementById(location.hash.slice(1));
+    if (section?.matches("#snowball > details")) {
+      section.open = true;
+      section.scrollIntoView();
+    }
+  }
+  window.addEventListener("hashchange", openSection);
 })();

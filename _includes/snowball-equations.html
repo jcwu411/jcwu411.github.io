@@ -1,64 +1,55 @@
-<div class="sb-math">
-  <div class="sb-eq">
-    <math display="block"><mi>F</mi><mo>=</mo></math>
-    <div class="sb-rhs">
-      <math display="block">
-        <mn>5.35</mn><mspace width="0.17em"></mspace><mi>ln</mi><mo>(</mo>
-        <mfrac>
-          <msub><mi>CO</mi><mn>2</mn></msub>
-          <mrow><mn>280</mn><mspace width="0.17em"></mspace><mtext>ppm</mtext></mrow>
-        </mfrac>
-        <mo>)</mo>
-      </math>
+{% assign terms = "sun space carbon flow" | split: " " %}
+<div class="sb-balance">
+  <p class="sb-hint" hidden>{{ model_text.hint }}</p>
+  <div class="sb-energy" role="group" aria-label="{{ model_text.energy }}">
+    <math display="block"><mn>0</mn><mo>=</mo></math>
+    <div class="sb-terms">
+      {% for term in terms %}
+        <button type="button" data-term="{{ term }}" aria-pressed="false" aria-describedby="sb-{{ term }}">
+          <span class="sb-expression"><math display="block">
+            {% case term %}
+              {% when 'sun' %}
+                <mi>Q</mi><mspace width="0.10em"></mspace><mi>s</mi><mo>(</mo><mi>y</mi><mo>)</mo>
+                <mo>[</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo>(</mo><mi>y</mi><mo>)</mo><mo>]</mo>
+              {% when 'space' %}
+                <mo>−</mo><mo>[</mo><mi>A</mi><mo>+</mo><mi>B</mi><mi>T</mi><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo><mo>]</mo>
+              {% when 'carbon' %}
+                <mo>+</mo><mi>F</mi>
+              {% when 'flow' %}
+                <mo>+</mo><mi>C</mi><mo>[</mo><mover><mi>T</mi><mo>¯</mo></mover><mo>−</mo>
+                <mi>T</mi><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo><mo>]</mo>
+            {% endcase %}
+          </math></span>
+          <span class="sb-name">{{ model_text[term] }}</span>
+        </button>
+      {% endfor %}
     </div>
     <span>(1)</span>
   </div>
-  <div class="sb-eq">
-    <math display="block"><mi>s</mi><mo>(</mo><mi>y</mi><mo>)</mo><mo>=</mo></math>
-    <div class="sb-rhs">
-      <math display="block">
-        <mn>1</mn><mo>−</mo><mn>0.482</mn><mspace width="0.17em"></mspace>
-        <mfrac>
-          <mrow><mn>3</mn><msup><mi>y</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn></mrow>
-          <mn>2</mn>
-        </mfrac>
-      </math>
-    </div>
-    <span>(2)</span>
+  <div class="sb-meanings">
+    {% for term in terms %}
+      {% assign explanation = term | append: "Text" %}
+      <div data-term="{{ term }}">
+        <strong>{{ model_text[term] }}</strong>
+        <p id="sb-{{ term }}">{{ model_text[explanation] }}</p>
+      </div>
+    {% endfor %}
   </div>
-  <div class="sb-eq sb-energy">
-    <math display="block"><mn>0</mn><mo>=</mo></math>
-    <div class="sb-rhs">
-      <math display="block">
-        <mi>Q</mi><mspace width="0.10em"></mspace><mi>s</mi><mo>(</mo><mi>y</mi><mo>)</mo>
-        <mo>[</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo>(</mo><mi>y</mi><mo>)</mo><mo>]</mo>
-      </math>
-      <math display="block">
-        <mo form="infix">−</mo><mi>A</mi><mo>−</mo><mi>B</mi><mi>T</mi><mo>(</mo><mi>y</mi><mo>)</mo>
-      </math>
-      <math display="block">
-        <mo form="infix">+</mo><mi>F</mi><mo>+</mo><mi>C</mi><mo>[</mo>
-        <mover><mi>T</mi><mo>¯</mo></mover><mo>−</mo>
-        <mi>T</mi><mo>(</mo><mi>y</mi><mo>)</mo><mo>]</mo>
-      </math>
-    </div>
-    <span>(3)</span>
-  </div>
-  <div class="sb-eq">
-    <math display="block">
-      <mfrac>
-        <mrow><mi mathvariant="normal">d</mi><mi>η</mi></mrow>
-        <mrow><mi mathvariant="normal">d</mi><mi>t</mi></mrow>
-      </mfrac>
-      <mo>=</mo>
-    </math>
-    <div class="sb-rhs">
-      <math display="block">
-        <mi>ε</mi><mo>[</mo><msub><mi>T</mi><mtext>edge</mtext></msub><mo>−</mo>
-        <msub><mi>T</mi><mi>c</mi></msub><mo>]</mo><mo>,</mo>
-      </math>
-      <math display="block"><mn>0</mn><mo>≤</mo><mi>η</mi><mo>≤</mo><mn>1</mn></math>
-    </div>
-    <span>(4)</span>
-  </div>
+</div>
+
+<h3>{{ model_text.iceTitle }}</h3>
+<p>{{ model_text.iceText }}</p>
+
+<h3>{{ model_text.forcingTitle }}</h3>
+<p>{{ model_text.forcingText }}</p>
+<div class="sb-eq">
+  <math display="block">
+    <mi>F</mi><mo>=</mo><mn>5.35</mn><mspace width="0.17em"></mspace><mi>ln</mi><mo>(</mo>
+    <mfrac>
+      <msub><mi>CO</mi><mn>2</mn></msub>
+      <mrow><mn>280</mn><mspace width="0.17em"></mspace><mtext>ppm</mtext></mrow>
+    </mfrac>
+    <mo>)</mo>
+  </math>
+  <span>(2)</span>
 </div>
