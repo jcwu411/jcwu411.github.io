@@ -1,5 +1,6 @@
 {% assign terms = "sun space carbon flow" | split: " " %}
 <div class="sb-balance">
+  <p>{{ model_text.position }}</p>
   <p class="sb-hint" hidden>{{ model_text.hint }}</p>
   <div class="sb-energy" role="group" aria-label="{{ model_text.energy }}">
     <math display="block"><mn>0</mn><mo>=</mo></math>
@@ -31,7 +32,41 @@
       {% assign explanation = term | append: "Text" %}
       <div data-term="{{ term }}">
         <strong>{{ model_text[term] }}</strong>
-        <p id="sb-{{ term }}">{{ model_text[explanation] }}</p>
+        <div id="sb-{{ term }}">
+          <p>{{ model_text[explanation] }}</p>
+          <dl class="sb-symbols">
+            {% case term %}
+              {% when 'sun' %}
+                <dt><math><mi>Q</mi></math></dt>
+                <dd>{{ model_text.solarMean }}</dd>
+                <dt><math><mi>s</mi><mo>(</mo><mi>y</mi><mo>)</mo></math></dt>
+                <dd>{{ model_text.solarRatio }}</dd>
+                <dt><math><mi>α</mi><mo>(</mo><mi>y</mi><mo>)</mo></math></dt>
+                <dd>{{ model_text.albedo }}</dd>
+              {% when 'space' %}
+                <dt><math><mi>T</mi><mo>(</mo><mi>y</mi><mo>)</mo></math></dt>
+                <dd>{{ model_text.localTemp }}</dd>
+                <dt><math><mi>A</mi></math></dt>
+                <dd>{{ model_text.lossAtZero }}</dd>
+                <dt><math><mi>B</mi></math></dt>
+                <dd>{{ model_text.lossPerDegree }}</dd>
+              {% when 'carbon' %}
+                <dt><math><mi>F</mi></math></dt>
+                <dd>{{ model_text.forcing }}</dd>
+                <dt><math><mi>F</mi><mo>&gt;</mo><mn>0</mn></math></dt>
+                <dd>{{ model_text.positive }}</dd>
+                <dt><math><mi>F</mi><mo>&lt;</mo><mn>0</mn></math></dt>
+                <dd>{{ model_text.negative }}</dd>
+              {% when 'flow' %}
+                <dt><math><mover><mi>T</mi><mo>¯</mo></mover></math></dt>
+                <dd>{{ model_text.meanTemp }}</dd>
+                <dt><math><mover><mi>T</mi><mo>¯</mo></mover><mo>−</mo><mi>T</mi><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo></math></dt>
+                <dd>{{ model_text.tempGap }}</dd>
+                <dt><math><mi>C</mi></math></dt>
+                <dd>{{ model_text.transport }}</dd>
+            {% endcase %}
+          </dl>
+        </div>
       </div>
     {% endfor %}
   </div>
@@ -39,6 +74,7 @@
 
 <h3>{{ model_text.iceTitle }}</h3>
 <p>{{ model_text.iceText }}</p>
+<p>{{ model_text.iceExample }}</p>
 
 <h3>{{ model_text.forcingTitle }}</h3>
 <p>{{ model_text.forcingText }}</p>
@@ -53,3 +89,4 @@
   </math>
   <span>(2)</span>
 </div>
+<p>{{ model_text.forcingSymbols }}</p>

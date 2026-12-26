@@ -259,6 +259,20 @@
 }
 .sb-meanings strong { color: var(--tone); }
 .sb-meanings p { font-size: 15px; margin: 4px 0 0; line-height: 1.65; }
+.sb-meanings .sb-symbols {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 4px 12px;
+  border-top: 1px solid #11384d26;
+  padding-top: 8px;
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.sb-symbols dt, .sb-symbols dd { font: inherit; margin: 0; padding: 0; }
+.sb-symbols dt { line-height: 1.25; color: var(--tone); text-align: center; }
+.sb-symbols dt math { font-size: 18px; }
+.sb-symbols dd math { font-size: 16px; }
 .sb-balance [data-term].is-active { border-color: var(--tone); background: var(--light); }
 @media (prefers-reduced-motion: reduce) {
   .sb-balance [data-term] { transition: none; }
