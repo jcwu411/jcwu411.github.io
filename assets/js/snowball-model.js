@@ -1,6 +1,6 @@
-// Annual-mean Budyko model with a moving ice line (McGehee & Widiasih, 2012).
+// Energy balance based on Budyko (1969), doi:10.1111/j.2153-3490.1969.tb00466.x.
+// This experiment adds a moving ice line and logarithmic CO2 forcing.
 // eta = sin(|latitude|) is the ice-free fraction of Earth's surface.
-// A logarithmic CO2 perturbation is added to the reference radiation budget.
 const SnowballModel = (() => {
   const Q = 343, A = 202, B = 1.9, C = 3.04;
   const bare = 0.32, ice = 0.62, s2 = -0.482, critical = -10;

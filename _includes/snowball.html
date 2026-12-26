@@ -106,14 +106,13 @@
         <div>{{ model_text.legend }}</div>
       </div>
       {{ model_text.balance }}
-      <div class="sb-math">
-        F = 5.35 ln(CO₂ / 280 ppm)<br>
-        s(y) = 1 − 0.482 (3y² − 1) / 2<br>
-        0 = Q s(y) [1 − α(y)] − A − B T(y) + F + C [T̄ − T(y)]<br>
-        dη/dt = ε [T<sub>edge</sub> − T<sub>c</sub>], &nbsp; 0 ≤ η ≤ 1
-      </div>
+      {% include snowball-equations.html %}
       {{ model_text.parameters }}
-      <p><a href="https://www-users.cse.umn.edu/~mcgehee/publications/McGeheeWidiasih2012/index.html">McGehee &amp; Widiasih (2012)</a> · <a href="https://www.ipcc.ch/site/assets/uploads/2018/07/WGI_AR5.Chap_.8_SM.pdf#page=16">IPCC AR5, 8.SM</a> · <a href="https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/">Natural Earth</a></p>
+      <div class="sb-sources">
+        <p>{{ model_text.source }}</p>
+        <p lang="en">Budyko, M. I. (1969). <a href="https://doi.org/10.1111/j.2153-3490.1969.tb00466.x">The effect of solar radiation variations on the climate of the Earth</a>. <i>Tellus</i>, 21(5), 611–619.</p>
+        <p><a href="https://www.ipcc.ch/site/assets/uploads/2018/07/WGI_AR5.Chap_.8_SM.pdf#page=16">IPCC AR5, 8.SM</a> · <a href="https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/">Natural Earth</a></p>
+      </div>
     </div>
   </details>
 </section>
