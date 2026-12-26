@@ -1,0 +1,126 @@
+// Keep the language control visible when Greedy Navigation folds the menu.
+.masthead__inner-wrap, .page__footer footer, .paired-page #main {
+  max-width: 1180px;
+  padding-left: 4%;
+  padding-right: 4%;
+}
+.masthead__inner-wrap { padding-top: 0; padding-bottom: 0; }
+.masthead__menu {
+  display: flex;
+  height: $masthead-height;
+  align-items: center;
+  gap: 1rem;
+  .greedy-nav {
+    flex: 1;
+    min-width: 112px;
+    a { transition: color .2s; color: #395569; font-size: 16px; margin: 0 .75rem; }
+    a[aria-current], a:hover { color: #00716c; }
+    .masthead__menu-item--lg { padding-right: 1.3rem; }
+    .masthead__menu-item--lg a {
+      font: bold 22px Georgia, serif;
+      color: #11334b;
+      white-space: nowrap;
+      // Reserve space for the menu and the wider "中文首頁" fallback.
+      max-width: 220px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-right: 0;
+    }
+    button { background: #20646b; border-radius: 5px; }
+  }
+}
+.language-switch {
+  display: flex;
+  border: 1px solid #c8d9dc;
+  border-radius: 6px;
+  overflow: hidden;
+  color: #23485b;
+  font: 600 14px/34px $sans-serif;
+  white-space: nowrap;
+  a, span { padding: 0 11px; color: inherit; }
+  a:hover, a:focus-visible { background: #deeeed; }
+  span { background: #146760; color: white; }
+}
+
+.paired-page {
+  color: #284355;
+  padding-bottom: 3em;
+  #main { margin-top: 2.6rem; }
+  .page, .archive, .sidebar {
+    width: 100%;
+    float: none;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+  }
+  .sidebar { position: relative; height: auto; overflow: visible; margin-bottom: 1.5em; }
+  .sidebar .author__avatar img { padding: 0; border: 0; }
+  .sidebar .author__name { color: #123650; font-size: 20px; }
+  .sidebar .author__bio { color: #456071; font-size: 15px; }
+  .sidebar .author__urls { z-index: 2; }
+  .sidebar .author__urls li { font-size: 15px; margin-bottom: 5px; }
+  .sidebar i { color: #1e746f; }
+  .page__title, h2 {
+    font: bold 2rem/1.25 Georgia, "Noto Serif TC", "PMingLiU", serif;
+    color: #13374c;
+    margin-bottom: .65em;
+  }
+  h2 { font-size: 1.55rem; }
+  .page__content, .archive { font-size: 17px; line-height: 1.72; }
+  .page__content a, .archive a { color: #006d6a; text-underline-offset: 3px; }
+  .page__content > p { margin: 0 0 .9em; }
+  .page__footer { color: #506470; }
+
+  @media (min-width: 960px) {
+    #main {
+      display: grid;
+      grid-template-columns: 21% minmax(0, 1fr);
+      column-gap: 5%;
+      &:before, &:after { display: none; }
+    }
+    .sidebar {
+      align-self: start;
+      position: sticky;
+      top: 96px;
+      max-height: calc(100vh - 105px);
+      overflow-y: auto;
+      .author__avatar, .author__content, .author__urls-wrapper, .author__urls, .author__desktop { display: block; }
+      .author__avatar { width: 160px; }
+      .author__content { padding: 0; }
+      .author__name { margin: 18px 0 8px; }
+      .author__bio { margin: 0 0 1.1em; }
+      .author__urls-wrapper button, .author__urls:before, .author__urls:after { display: none; }
+      .author__urls { position: static; margin: 0; padding: 0; border: 0; box-shadow: none; }
+    }
+  }
+  @media (max-width: 959px) {
+    #main { margin-top: 1.4rem; max-width: 840px; }
+    .sidebar .author__avatar { width: 78px; }
+    .sidebar .author__content { vertical-align: middle; }
+    .sidebar .author__bio { margin-top: 4px; }
+    .page__title { font-size: 1.65rem; }
+    .page__content, .archive { font-size: 16px; }
+  }
+}
+@media (max-width: 540px) {
+  .masthead__menu {
+    gap: 9px;
+    .greedy-nav .masthead__menu-item--lg { padding-right: 0; }
+    .greedy-nav .masthead__menu-item--lg a {
+      font-size: 18px;
+      max-width: calc(92vw - 186px);
+      min-width: 40px;
+    }
+  }
+  .paired-page .masthead__menu .greedy-nav .masthead__menu-item--lg a {
+    max-width: calc(92vw - 155px);
+  }
+  .language-switch a, .language-switch span { padding: 0 8px; }
+  .paired-page .sidebar {
+    .author__avatar { width: 57px; }
+    .author__content { padding: 0 10px; }
+    .author__bio { font-size: 13px; }
+    .author__name { font-size: 17px; }
+    .author__urls-wrapper button { white-space: nowrap; padding: .6em; }
+  }
+}

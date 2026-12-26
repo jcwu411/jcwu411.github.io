@@ -1,0 +1,8 @@
+<h2>{% if page.lang == 'zh-Hant' %}互動實驗{% else %}Interactive experiment{% endif %}</h2>
+<p>{% if page.lang == 'zh-Hant' %}<a href="{{ '/zh/#snowball' | relative_url }}">雪球地球</a> · 調整大氣中的 CO₂ 濃度，觀察冰線與冰雪反照率回饋。{% else %}<a href="{{ '/#snowball' | relative_url }}">Snowball Earth</a> · Vary atmospheric CO₂ and explore how the ice line responds to ice–albedo feedback.{% endif %}</p>
+
+{% include base_path %}
+
+{% for post in site.teaching reversed %}
+  {% include archive-single.html %}
+{% endfor %}

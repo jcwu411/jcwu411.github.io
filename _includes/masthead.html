@@ -3,21 +3,33 @@
 <div class="masthead">
   <div class="masthead__inner-wrap">
     <div class="masthead__menu">
+      {% assign prefix = '' %}
+      {% if page.lang == 'zh-Hant' %}{% assign prefix = '/zh' %}{% endif %}
       <nav id="site-nav" class="greedy-nav">
-        <button><div class="navicon"></div></button>
+        <button type="button" aria-label="{% if prefix != '' %}選單{% else %}Menu{% endif %}"><div class="navicon"></div></button>
         <ul class="visible-links">
-          <li class="masthead__menu-item masthead__menu-item--lg"><a href="{{ base_path }}/">{{ site.title }}</a></li>
+          <li class="masthead__menu-item masthead__menu-item--lg"><a href="{{ base_path }}{{ prefix }}/">{{ site.title }}</a></li>
           {% for link in site.data.navigation.main %}
-            {% if link.url contains 'http' %}
-              {% assign domain = '' %}
-              {% else %}
-              {% assign domain = base_path %}
+            {% assign label = link.title %}
+            {% assign path = link.url %}
+            {% if prefix != '' and link.title_zh %}
+              {% assign label = link.title_zh %}
+              {% unless link.url contains '://' %}{% assign path = prefix | append: link.url %}{% endunless %}
             {% endif %}
-            <li class="masthead__menu-item"><a href="{{ domain }}{{ link.url }}">{{ link.title }}</a></li>
+            <li class="masthead__menu-item"><a href="{{ path | relative_url }}"{% if path == page.url %} aria-current="page"{% endif %}>{{ label }}</a></li>
           {% endfor %}
         </ul>
         <ul class="hidden-links hidden"></ul>
       </nav>
+      <div class="language-switch">
+        {% if page.lang == 'zh-Hant' %}
+          <a lang="en" hreflang="en" href="{{ translation.url | default: '/' | relative_url }}">EN</a>
+          <span aria-current="true">中文</span>
+        {% else %}
+          <span aria-current="true">EN</span>
+          <a lang="zh-Hant" hreflang="zh-Hant" href="{{ translation.url | default: '/zh/' | relative_url }}">中文{% unless translation %}首頁{% endunless %}</a>
+        {% endif %}
+      </div>
     </div>
   </div>
 </div>

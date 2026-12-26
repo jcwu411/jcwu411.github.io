@@ -6,12 +6,19 @@
 
 main:
   - title: "Research"
+    title_zh: "研究"
     url: /publications/
 
+  - title: "Snowball Earth"
+    title_zh: "雪球地球"
+    url: /#snowball
+
   - title: "Talks"
+    title_zh: "學術演講"
     url: /talks/    
 
   - title: "Teaching"
+    title_zh: "教學"
     url: /teaching/    
     
 #  - title: "Portfolio"
@@ -21,6 +28,7 @@ main:
 #    url: /year-archive/
     
   - title: "CV"
+    title_zh: "履歷"
     url: /cv/
     
 #  - title: "Guide"

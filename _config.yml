@@ -10,11 +10,11 @@
 locale                   : "en-US"
 title                    : "Jiacheng Wu"
 title_separator          : "-"
-name                     : &name "Your Name"
-description              : &description "personal description"
+name                     : &name "Jiacheng Wu"
+description              : &description "Jiacheng Wu | Snowball Earth and upper ocean dynamics"
 url                      : https://jcwu411.github.io # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
-repository               : "academicpages/academicpages.github.io"
+repository               : "jcwu411/jcwu411.github.io"
 
 # Site Author - The following control what appear as part of the author content on the side bar.
 #               If a field is blank the icon and link will not appear, otherwise it will be shown.
@@ -23,10 +23,14 @@ author:
   # Biographic information
   avatar           : "profile.jpg"
   name             : "Jiacheng Wu"
+  name_zh          : # Optional Chinese name, defaults to name
   pronouns         : # example: "she/her"  
   bio              : "PhD Candidate in Department of Atmospheric and Oceanic Sciences, Peking University"
+  bio_zh           : "北京大學大氣與海洋科學系博士候選人"
   location         : "Beijing"
+  location_zh      : "北京"
   employer         : "Peking University"
+  employer_zh      : "北京大學"
   uri              : # URL
   email            : "jcwu@pku.edu.cn" 
 
@@ -43,7 +47,7 @@ author:
   bitbucket        : # Username - Update with your username on the site
   codepen          : # Username
   dribbble         : # Username
-  github           : "/jcwu411"
+  github           : "jcwu411"
   kaggle           : # Username  
   stackoverflow    : # User number or user number and name (i.e., use "1" or "1/jeff-atwood")    
 
@@ -77,10 +81,13 @@ author:
 publication_category:
   books:
     title: 'Books'
+    title_zh: '專書'
   manuscripts:
-    title: 'Journal Articles'    
+    title: 'Journal Articles'
+    title_zh: '期刊論文'
   conferences:
     title: 'Conference Papers'
+    title_zh: '會議論文'
 
 # Site Settings
 teaser                   :  # filename of teaser fallback teaser image placed in /images/, .e.g. "500x300.png"

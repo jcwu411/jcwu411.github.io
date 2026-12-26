@@ -1,0 +1,13 @@
+{% if site.talkmap_link == true %}
+
+<p style="text-decoration:underline;"><a href="/talkmap.html">{% if page.lang == 'zh-Hant' %}演講地圖{% else %}See a map of my talks{% endif %}</a></p>
+
+{% endif %}
+
+{% for post in site.talks reversed %}
+  {% include archive-single-talk.html %}
+{% endfor %}
+
+{% if site.talks.size == 0 %}
+  <p>{% if page.lang == 'zh-Hant' %}演講資料整理中。{% else %}No talks listed yet.{% endif %}</p>
+{% endif %}
